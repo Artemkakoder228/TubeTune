@@ -5,7 +5,7 @@ from downloader import download_video
 app = Flask(__name__)
 
 # Directory to temporarily store downloaded videos before sending to user
-DOWNLOAD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'downloads')
+DOWNLOAD_DIR = os.path.expanduser('~/Downloads/TubeTune')
 
 @app.route('/')
 def index():
