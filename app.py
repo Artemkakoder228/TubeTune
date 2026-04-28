@@ -5,7 +5,7 @@ from downloader import download_video
 app = Flask(__name__)
 
 # Directory to temporarily store downloaded videos before sending to user
-DOWNLOAD_DIR = os.path.expanduser('.home/server/jellyfin/media/music')
+DOWNLOAD_DIR = '/home/server/jellyfin/media/music'
 
 @app.route('/')
 def index():
