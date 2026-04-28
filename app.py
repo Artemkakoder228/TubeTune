@@ -5,7 +5,7 @@ from downloader import download_video
 app = Flask(__name__)
 
 # Directory to temporarily store downloaded videos before sending to user
-DOWNLOAD_DIR = os.path.expanduser('~/Downloads/TubeTune')
+DOWNLOAD_DIR = os.path.expanduser('.home/server/jellyfin/media/music')
 
 @app.route('/')
 def index():
@@ -38,13 +38,13 @@ def get_file(filename):
     if not os.path.exists(file_path):
         return jsonify({'error': 'File not found'}), 404
         
-    @after_this_request
-    def remove_file(response):
-        try:
-            os.remove(file_path)
-        except Exception as error:
-            print(f"Error removing or closing downloaded file handle: {error}")
-        return response
+    #@after_this_request
+    #def remove_file(response):
+        #try:
+            #os.remove(file_path)
+        #except Exception as error:
+            #print(f"Error removing or closing downloaded file handle: {error}")
+        #return response
 
     return send_file(file_path, as_attachment=True)
 
