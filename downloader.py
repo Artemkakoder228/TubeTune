@@ -4,7 +4,7 @@ import uuid
 
 def download_video(url, output_dir):
     """
-    Downloads a YouTube video in MP4 format (best video + best audio).
+    Downloads a YouTube video and extracts audio in MP3 format.
     Returns the path to the downloaded file.
     """
     if not os.path.exists(output_dir):
@@ -14,9 +14,13 @@ def download_video(url, output_dir):
     output_template = os.path.join(output_dir, f'%(title)s_{file_id}.%(ext)s')
     
     ydl_opts = {
-        'format': 'bestvideo+bestaudio/best',
+        'format': 'bestaudio/best',
         'outtmpl': output_template,
-        'merge_output_format': 'mp4',
+        'postprocessors': [{
+            'key': 'FFmpegExtractAudio',
+            'preferredcodec': 'mp3',
+            'preferredquality': '192',
+        }],
         'noplaylist': True,
         'quiet': True,
         'no_warnings': True,
@@ -28,10 +32,10 @@ def download_video(url, output_dir):
             # Find the final filename
             filename = ydl.prepare_filename(info)
             
-            # Since we specified merge_output_format='mp4', yt-dlp changes the extension to .mp4
+            # yt-dlp's FFmpegExtractAudio postprocessor changes the extension to .mp3
             base, ext = os.path.splitext(filename)
-            if ext != '.mp4' and os.path.exists(base + '.mp4'):
-                filename = base + '.mp4'
+            if os.path.exists(base + '.mp3'):
+                filename = base + '.mp3'
                 
             return filename
     except Exception as e:
